@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEIDO | Sophon Expansion Institute of Divine Orders</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Brand Colors */
+            --crimson: #A41034;
+            --crimson-hover: #850D29;
+            --gold: #C9B074;
+            
+            /* Dark Mode Backgrounds */
+            --bg-base: #0F0F12;      /* Main body background */
+            --bg-surface: #1A1A1E;   /* Cards, headers, boxes */
+            --bg-highlight: #27272D; /* Hover states, subtle highlights */
+            
+            /* Borders */
+            --border-color: #33333A;
+            
+            /* Typography */
+            --text-heading: #F9FAFB;
+            --text-main: #D1D5DB;
+            --text-muted: #9CA3AF;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg-base);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            color: var(--text-heading);
+            margin-top: 0;
+            font-weight: 700;
+        }
+
+        /* --- Campus Advisory Bar --- */
+        .advisory-bar {
+            background: var(--bg-surface);
+            color: var(--text-main);
+            padding: 10px 10%;
+            font-size: 0.8rem;
+            text-align: center;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .advisory-bar strong { color: var(--gold); }
+
+        /* --- Top Utility Nav --- */
+        .utility-nav {
+            background: var(--bg-base);
+            padding: 8px 10%;
+            font-size: 0.75rem;
+            display: flex;
+            justify-content: flex-end;
+            gap: 30px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .utility-nav span {
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .utility-nav span:hover { color: var(--crimson); }
+
+        /* --- Main Header --- */
+        header {
+            padding: 30px 10%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-surface);
+            border-bottom: 4px solid var(--crimson);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .crest-container { display: flex; align-items: center; gap: 20px; }
+
+        /* Traditional Ivy League Shield */
+        .crest {
+            width: 60px;
+            height: 70px;
+            background: var(--crimson);
+            clip-path: polygon(0 0, 100% 0, 100% 75%, 50% 100%, 0 75%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--gold);
+            box-sizing: border-box;
+            position: relative;
+        }
+        .crest span {
+            color: #FFFFFF;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        .site-title h1 {
+            margin: 0; font-size: 1.8rem; letter-spacing: 0px; color: var(--text-heading);
+        }
+        .site-title p {
+            margin: 0; font-size: 0.8rem; color: var(--gold);
+            text-transform: uppercase; letter-spacing: 2px;
+            font-family: 'Inter', sans-serif; font-weight: 600;
+        }
+
+        /* --- Main Navigation --- */
+        nav.main-nav {
+            padding: 15px 10%;
+            display: flex;
+            gap: 35px;
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border-color);
+        }
+        nav.main-nav a {
+            text-decoration: none; color: var(--text-main);
+            font-family: 'Inter', sans-serif; font-size: 0.9rem; font-weight: 600;
+            transition: color 0.3s;
+        }
+        nav.main-nav a:hover { color: var(--crimson); }
+
+        /* --- Hero Section --- */
+        .hero {
+            position: relative;
+            height: 60vh;
+            background: url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2500&q=80') center/cover fixed;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .hero::before {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(90deg, rgba(15,15,18,0.95) 0%, rgba(15,15,18,0.7) 50%, transparent 100%);
+        }
+        .hero-content {
+            position: relative; padding: 0 10%; max-width: 800px;
+            color: var(--text-heading);
+        }
+        .hero h2 {
+            font-size: 3.5rem; margin: 0 0 15px 0; color: var(--text-heading);
+            line-height: 1.1; font-weight: 400;
+        }
+        .hero p {
+            font-size: 1.2rem; font-family: 'Lora', serif; font-style: italic;
+            border-left: 3px solid var(--crimson); padding-left: 20px;
+            color: var(--text-main);
+        }
+
+        /* --- Layout & Sections --- */
+        .section { padding: 80px 10%; }
+        .section-alt { background: var(--bg-surface); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); }
+        
+        .section-header {
+            margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 15px;
+        }
+        .section-header h2 { font-size: 2.2rem; margin: 0; }
+        .section-header .subtitle {
+            font-family: 'Lora', serif; font-style: italic; color: var(--text-muted); font-size: 1.1rem;
+        }
+
+        .grid-2 { display: grid; grid-template-columns: 2fr 1fr; gap: 60px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+
+        /* --- Cards --- */
+        .card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+        .card h4 { color: var(--crimson); font-size: 1.2rem; margin-bottom: 10px; }
+        .card hr { border: 0; border-top: 1px solid var(--border-color); margin: 15px 0; }
+        .card p { font-size: 0.95rem; }
+
+        /* --- Traditional Tables --- */
+        table.data-table {
+            width: 100%; border-collapse: collapse; margin-bottom: 40px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+        }
+        table.data-table th, table.data-table td {
+            text-align: left; padding: 15px 20px; border-bottom: 1px solid var(--border-color);
+        }
+        table.data-table th {
+            background: var(--bg-highlight); color: var(--text-heading);
+            font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        table.data-table tr:hover td { background: var(--bg-base); }
+        
+        .tag { font-size: 0.75rem; font-weight: 600; padding: 3px 8px; border-radius: 2px; text-transform: uppercase; }
+        .tag-safe { background: rgba(16, 185, 129, 0.15); color: #34D399; border: 1px solid rgba(52, 211, 153, 0.3); }
+        .tag-danger { background: rgba(239, 68, 68, 0.15); color: #F87171; border: 1px solid rgba(248, 113, 113, 0.3); }
+
+        /* --- Forms & Inputs --- */
+        .admissions-box {
+            background: var(--bg-surface); padding: 40px; border-top: 4px solid var(--crimson);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3); border-left: 1px solid var(--border-color); border-right: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);
+        }
+        .input-group { margin-bottom: 20px; }
+        .input-group label {
+            display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 8px; color: var(--text-heading);
+        }
+        input, select {
+            width: 100%; padding: 12px 15px; border: 1px solid var(--border-color);
+            font-family: 'Inter', sans-serif; font-size: 0.95rem; box-sizing: border-box;
+            background: var(--bg-base); color: var(--text-main); transition: border-color 0.2s;
+        }
+        input:focus, select:focus { outline: none; border-color: var(--crimson); }
+        
+        .btn {
+            background: var(--crimson); color: #FFFFFF;
+            padding: 15px 30px; border: none; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 0.95rem;
+            cursor: pointer; width: 100%; text-transform: uppercase; letter-spacing: 1px; transition: background 0.2s;
+        }
+        .btn:hover { background: var(--crimson-hover); }
+
+        /* --- Modals (Ivy League style) --- */
+        .modal-overlay {
+            display: none; position: fixed; inset: 0;
+            background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(5px);
+            z-index: 1000; justify-content: center; align-items: center; padding: 20px;
+        }
+        .sys-window {
+            background: var(--bg-surface); border-top: 5px solid var(--crimson);
+            width: 100%; max-width: 650px; max-height: 90vh; overflow-y: auto;
+            padding: 50px; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            border-left: 1px solid var(--border-color); border-right: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);
+        }
+        .sys-close {
+            position: absolute; top: 20px; right: 25px; background: none; border: none;
+            color: var(--text-muted); font-size: 1.5rem; cursor: pointer; font-family: 'Inter', sans-serif;
+        }
+        .sys-close:hover { color: var(--crimson); }
+
+        /* Document/Letter Style */
+        .formal-letter {
+            font-family: 'Lora', serif; font-size: 1.05rem; line-height: 1.8; color: var(--text-main);
+        }
+        .signature {
+            font-family: 'Playfair Display', serif; font-size: 1.5rem; font-style: italic; color: var(--text-heading);
+            margin-top: 30px; border-top: 1px solid var(--border-color); padding-top: 20px;
+        }
+
+        footer {
+            background: #050508; color: var(--text-muted);
+            padding: 60px 10% 40px 10%; font-size: 0.9rem;
+            border-top: 1px solid var(--border-color);
+        }
+        footer h4 { color: var(--text-heading); font-family: 'Inter', sans-serif; font-size: 1rem; letter-spacing: 1px; text-transform: uppercase; }
+        footer a { color: var(--text-muted); text-decoration: none; display: block; margin-bottom: 8px; transition: color 0.2s; }
+        footer a:hover { color: var(--gold); }
+    </style>
+</head>
+<body>
+
+    <div class="advisory-bar">
+        <strong>CAMPUS ADVISORY:</strong> The Entity known as "Earth" is currently under quarantine due to excessive emotional radiation. Extracurricular excursions to the Sol System are suspended until further notice.
+    </div>
+
+    <div class="utility-nav">
+        <span onclick="openModal('donateModal')">Endowment / Giving</span>
+        <span onclick="openModal('mapModal')">Galactic Directories</span>
+        <span onclick="openModal('telepathyModal')">Neural Portal Login</span>
+    </div>
+
+    <header>
+        <div class="crest-container">
+            <div class="crest"><span>SD</span></div>
+            <div class="site-title">
+                <h1>Sophon Expansion Institute</h1>
+                <p>Of Divine Orders</p>
+            </div>
+        </div>
+        <div style="text-align: right; color: var(--text-muted); font-family: 'Lora', serif; font-style: italic;">
+            "Ordo Ab Chao"<br>
+            <span style="font-family: 'Inter', sans-serif; font-size: 0.8rem; font-style: normal; font-weight: 600; color: var(--text-heading);">EST. 4.2 MILLION CYCLES</span>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <a href="#about">About the Institute</a>
+        <a href="#academics">Academics & Research</a>
+        <a href="#faculty">Faculty Directory</a>
+        <a href="#admissions">Office of Admissions</a>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Your Star is Dying.<br>Let Us Help You Harvest It.</h2>
+            <p>From the heart of the Scutum-Centaurus Arm to your primitive optical receptors, SEIDO is the premier academic institution for Type-III and Type-IV civilizations.</p>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="section">
+        <div class="section-header">
+            <h2>Institutional History</h2>
+            <div class="subtitle">A Legacy of Cosmic Supremacy</div>
+        </div>
+        <div class="grid-2">
+            <div>
+                <p>The Sophon Expansion Institute of Divine Orders (SEIDO) was established 4.2 million stellar cycles ago by the <strong>Silicate Hive-Mind of Centaurus-VII</strong>.</p>
+                <p>Originally chartered as a modest Dyson-Sphere maintenance guild, the Institute transcended physical boundaries when an undergraduate accidentally inverted a localized gravity well during a hyper-warp final examination, resulting in the creation of our current sub-dimensional campus.</p>
+                <p>Today, SEIDO serves as the premier educational and observation hub for the galaxy. While our core pedagogy remains focused on High-Energy Astrophysics, Timeline Manipulation, and Dimensional Folding, we have recently opened our doors to lower-tier species (such as carbon-based bipeds from the Sol System) primarily for anthropological observation and low-cost reactor maintenance.</p>
+            </div>
+            <div class="card">
+                <h4>Demographic Distribution</h4>
+                <hr>
+                <ul style="padding-left: 20px; color: var(--text-main); margin-bottom: 0;">
+                    <li style="margin-bottom: 10px;"><strong>Silicate Entities:</strong> 45%</li>
+                    <li style="margin-bottom: 10px;"><strong>Plasma Consciousness:</strong> 30%</li>
+                    <li style="margin-bottom: 10px;"><strong>Synthetic AI:</strong> 24.9%</li>
+                    <li><strong>Carbon-based (Humans/Pets):</strong> 0.1%*</li>
+                </ul>
+                <p style="margin-top: 20px; font-size: 0.8rem; font-style: italic; color: var(--text-muted);">* Carbon-based population fluctuates rapidly depending on cafeteria supply chain issues.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACADEMICS & COURSES SECTION -->
+    <section id="academics" class="section section-alt">
+        <div class="section-header">
+            <h2>Academic Programs</h2>
+            <div class="subtitle">Curriculum for the Next Eon</div>
+        </div>
+
+        <h3>College of Stellar Engineering</h3>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Course Code</th>
+                    <th>Course Title</th>
+                    <th>Credits</th>
+                    <th>Prerequisites</th>
+                    <th>Fatality Rate</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>ENG-701</td><td>Dyson Swarm Architecture & Deployment</td><td>12.0</td><td>Vacuum Survival Capable</td><td><span class="tag tag-safe">Low (2%)</span></td></tr>
+                <tr><td>ENG-850</td><td>White Dwarf Farming Practicum</td><td>8.0</td><td>Heat Resistance Lvl. 9</td><td><span class="tag tag-safe">Moderate (15%)</span></td></tr>
+                <tr><td>ENG-999</td><td>Supernova Surfing (Applied Physics)</td><td>24.0</td><td>Immortality or Clone</td><td><span class="tag tag-danger">Extreme (98%)</span></td></tr>
+            </tbody>
+        </table>
+
+        <h3 style="margin-top: 50px;">School of Dimensional Folding</h3>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Course Code</th>
+                    <th>Course Title</th>
+                    <th>Credits</th>
+                    <th>Prerequisites</th>
+                    <th>Fatality Rate</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>TIME-101</td><td>Introduction to the Grandfather Paradox</td><td>4.0</td><td>None</td><td><span class="tag tag-safe">Variable</span></td></tr>
+                <tr><td>TIME-404</td><td>Erasing Your Enemies' Ancestors</td><td>15.0</td><td>TIME-101, Lack of Empathy</td><td><span class="tag tag-danger">Timeline Erasure</span></td></tr>
+                <tr><td>SPACE-88</td><td>Wormhole Traffic Control</td><td>6.0</td><td>11-Dimensional Vision</td><td><span class="tag tag-safe">Low (1%)</span></td></tr>
+            </tbody>
+        </table>
+
+        <h3 style="margin-top: 50px;">Department of Primitive Studies (Earth Focus)</h3>
+        <p style="font-size: 0.9rem; color: var(--crimson); font-weight: 600; margin-bottom: 20px;">* Note to Faculty: These courses are strictly observational. Do NOT feed the humans.</p>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Course Code</th>
+                    <th>Course Title</th>
+                    <th>Credits</th>
+                    <th>Course Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>ANTH-001</td><td>Bipedal Oddities</td><td>3.0</td><td>An analysis of gravitational inefficiency and the absurdity of walking on two legs.</td></tr>
+                <tr><td>BIO-144</td><td>'Water': A Toxic Solvent</td><td>4.0</td><td>Studying the bizarre, highly corrosive fluid that Earthlings ingest to survive.</td></tr>
+                <tr><td>SOC-202</td><td>The Inefficiency of 'Sleep'</td><td>5.0</td><td>Observing the daily 8-hour localized coma required by carbon lifeforms.</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- FACULTY DIRECTORY -->
+    <section id="faculty" class="section">
+        <div class="section-header">
+            <h2>Faculty Directory</h2>
+            <div class="subtitle">Distinguished Scholars & Entities</div>
+        </div>
+        <div class="grid-3">
+            <div class="card">
+                <h4>Prof. Xyloth-7</h4>
+                <p><strong>Department:</strong> Primitive Studies</p>
+                <p><strong>Physical Form:</strong> Sentient Plasma Cloud</p>
+                <hr>
+                <p><em>"Please do not attempt to hand me physical homework. It will instantly ignite."</em></p>
+            </div>
+            <div class="card">
+                <h4>Archon K'Varn</h4>
+                <p><strong>Department:</strong> Applied Antimatter</p>
+                <p><strong>Physical Form:</strong> Non-Euclidean Geometry</p>
+                <hr>
+                <p><em>Currently banned from existing in 3 dimensions due to an administrative incident in 10,000 BCE.</em></p>
+            </div>
+            <div class="card">
+                <h4>The Collective of Sector 4</h4>
+                <p><strong>Department:</strong> Hive-Mind Ethics</p>
+                <p><strong>Physical Form:</strong> 8 Billion Nanobots</p>
+                <hr>
+                <p><em>Teaches 800 classes simultaneously. Office hours are held everywhere, always.</em></p>
+            </div>
+            <div class="card">
+                <h4>Dr. Vael</h4>
+                <p><strong>Department:</strong> Dimensional Folding</p>
+                <p><strong>Physical Form:</strong> Unknown</p>
+                <hr>
+                <p><em>"If you are late to my lecture, simply travel back in time. I accept no excuses."</em></p>
+            </div>
+            <div class="card">
+                <h4 style="color: var(--gold);">Dr. Richard Harrison</h4>
+                <p><strong>Department:</strong> Janitorial Arts</p>
+                <p><strong>Physical Form:</strong> Standard Human (Male, 45)</p>
+                <hr>
+                <p><em>Kept alive purely for historical preservation. Teaches a non-credit seminar on "How to breathe Oxygen."</em></p>
+            </div>
+            <div class="card" style="background: #050505; border: 1px dashed var(--crimson);">
+                <h4 style="color: var(--crimson);">[REDACTED ENTITY]</h4>
+                <p><strong>Department:</strong> [DATA EXPUNGED]</p>
+                <p><strong>Physical Form:</strong> A concept of pure fear</p>
+                <hr style="border-top-color: var(--crimson); opacity: 0.3;">
+                <p style="color: var(--crimson); opacity: 0.8;"><em>Do not look at the syllabus. Do not think about the syllabus.</em></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ADMISSIONS TERMINAL -->
+    <section id="admissions" class="section section-alt">
+        <div class="section-header">
+            <h2>Office of Admissions</h2>
+            <div class="subtitle">Cycle 890-Omega Application for Lower Lifeforms</div>
+        </div>
+        <div class="grid-2">
+            <div>
+                <h3>Application Requirements</h3>
+                <p>Tuition is calculated based on your local star's energy output. For Sol System applicants, the fee is exactly <strong>one (1) Jupiter-mass of raw hydrogen</strong> per semester.</p>
+                <ul style="color: var(--text-main); font-size: 0.95rem;">
+                    <li style="margin-bottom: 8px;">Ensure your true cosmic designation is entered properly.</li>
+                    <li style="margin-bottom: 8px;">Translation matrices must be set to Galactic Basic.</li>
+                    <li>Do not attempt to bribe the admissions board with fiat currency; paper holds no value in a post-scarcity vacuum.</li>
+                </ul>
+            </div>
+            
+            <div class="admissions-box">
+                <div class="input-group">
+                    <label>Taxonomic Designation (Full Legal Name)</label>
+                    <input type="text" id="applicantName" placeholder="e.g., Human/Subject-89">
+                </div>
+                
+                <div class="input-group">
+                    <label>Origin Star System</label>
+                    <select id="applicantDimension">
+                        <option value="">Select Origin...</option>
+                        <option value="Sol System (Earth / Class-1 Mudball)">Sol System (Earth / Class-1 Mudball)</option>
+                        <option value="Proxima Centauri Fringe">Proxima Centauri Fringe</option>
+                        <option value="Sirius Binary Colonies">Sirius Binary Colonies</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Intended Track of Study</label>
+                    <select id="applicantField">
+                        <option value="">Select Academic Track...</option>
+                        <option value="Primitive Observation Subject (Unpaid)">Primitive Observation Subject (Unpaid)</option>
+                        <option value="Dyson Sphere Janitorial Arts">Dyson Sphere Janitorial Arts</option>
+                        <option value="Antimatter Reactor Test Dummy">Antimatter Reactor Test Dummy</option>
+                    </select>
+                </div>
+
+                <label style="display: flex; align-items: flex-start; gap: 10px; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 25px; cursor: pointer;">
+                    <input type="checkbox" id="soulBinding" style="width: auto; margin: 3px 0 0 0;">
+                    I agree to relinquish all biological rights to the Institute. I understand that my DNA may be sequenced, patented, and sold in the SEIDO campus bookstore.
+                </label>
+
+                <button class="btn" onclick="submitApplication()" id="submitBtn">Submit Application</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= MODALS ================= -->
+
+    <!-- Donate Modal -->
+    <div id="donateModal" class="modal-overlay">
+        <div class="sys-window">
+            <button class="sys-close" onclick="closeModal('donateModal')">×</button>
+            <h3 style="color: var(--gold);">Endowment & Giving</h3>
+            <p style="margin-bottom: 30px;">The Sophon Expansion Institute relies on the generous contributions of lesser species to maintain our black-hole containment fields. Please select your tribute method:</p>
+            
+            <div style="display: flex; flex-direction: column; gap: 15px;">
+                <button class="btn" style="background: var(--bg-highlight); color: var(--text-heading); border: 1px solid var(--border-color);" onclick="alert('Transmitting energy tax coordinates... Please deposit 500 Megawatts of raw star-matter into the Centaurus-Alpha collective grid.')">Donate Raw Star-Matter</button>
+                <button class="btn" style="background: var(--bg-highlight); color: var(--text-heading); border: 1px solid var(--border-color);" onclick="alert('Biomass collection unit dispatched to your location. Please remain seated and do not resist.')">Donate Organic Appendages</button>
+                <button class="btn" style="background: var(--bg-base); color: var(--text-muted); border: 1px solid var(--border-color); cursor: not-allowed;" onclick="alert('ERROR: Earth currency holds zero value in the Galactic Senate.')">Donate Fiat Currency (Earth USD)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Map Modal -->
+    <div id="mapModal" class="modal-overlay">
+        <div class="sys-window">
+            <button class="sys-close" onclick="closeModal('mapModal')">×</button>
+            <h3 style="color: var(--crimson);">Galactic Directory Error</h3>
+            <p><strong>Error Code 404: Dimensional Constraint</strong></p>
+            <p>The campus map is currently rendered in 11 dimensions. Attempting to display this schematic on your 2D primitive viewing screen would cause immediate retinal hemorrhaging and localized structural collapse.</p>
+            <p><em>Please visit the Registrar's Office in Sector 9 to obtain a physical Tesseract-Map.</em></p>
+        </div>
+    </div>
+
+    <!-- Telepathy Login Modal -->
+    <div id="telepathyModal" class="modal-overlay">
+        <div class="sys-window" style="text-align: center;">
+            <button class="sys-close" onclick="closeModal('telepathyModal')">×</button>
+            <div class="crest" style="margin: 0 auto 20px auto;"><span>SD</span></div>
+            <h3>Neural Portal Login</h3>
+            
+            <div id="scanUI" style="margin: 30px 0;">
+                <p style="font-weight: 600; color: var(--gold);">INITIATING BRAINWAVE SCAN...</p>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">Please place your primary sensory organ near the screen.</p>
+            </div>
+
+            <div id="scanResult" style="display: none; background: rgba(164, 16, 52, 0.1); padding: 20px; border-left: 4px solid var(--crimson); text-align: left;">
+                <h4 style="color: var(--crimson); margin-bottom: 5px;">Access Denied</h4>
+                <p style="font-size: 0.9rem; margin: 0; color: var(--text-main);"><strong>Reason:</strong> Disgusting organic brain structure detected. Your thought patterns consist primarily of anxiety and carbohydrate cravings. Portal access requires a baseline IQ of 14,000.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Formal Acceptance Letter Modal -->
+    <div id="letterModal" class="modal-overlay">
+        <div class="sys-window">
+            <button class="sys-close" onclick="closeModal('letterModal')">×</button>
+            <div style="text-align: center; margin-bottom: 30px;">
+                <div class="crest" style="margin: 0 auto 15px auto;"><span>SD</span></div>
+                <h2 style="font-size: 1.5rem; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 1px;">Office of Admissions</h2>
+                <p style="font-size: 0.85rem; color: var(--gold); text-transform: uppercase;">Scutum-Centaurus Arm, Central Campus</p>
+            </div>
+            
+            <div class="formal-letter">
+                <p><strong>Applicant:</strong> <span id="targetName" style="font-weight: 700; color: var(--text-heading);"></span></p>
+                <p><strong>Origin:</strong> <span id="targetDim" style="color: var(--text-heading);"></span></p>
+                
+                <p>Dear Entity,</p>
+                
+                <p>On behalf of the High Luminary Council, I am frankly astonished to inform you of your admission to the Sophon Expansion Institute of Divine Orders.</p>
+                
+                <p>When your application arrived, our faculty assumed it was a rounding error in the quantum mainframe. The fact that a biological organism could successfully operate a keyboard and apply for the <strong><span id="targetField"></span></strong> track is highly amusing to the board.</p>
+                
+                <p>Your fragile organic structure will provide excellent data for our researchers. Please report to the Centaurus-IX orbital intake facility within three (3) standard Earth weeks. You are responsible for your own Faster-Than-Light travel arrangements.</p>
+                
+                <p>Failure to arrive will result in your star being repossessed.</p>
+                
+                <div class="signature">
+                    Archon Xylax
+                </div>
+                <p style="font-family: 'Inter', sans-serif; font-size: 0.85rem; font-weight: 600; text-transform: uppercase; color: var(--text-muted); margin-top: 5px;">Dean of Lower-Lifeform Admissions</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="grid-3">
+            <div>
+                <h4>Contact Us</h4>
+                <p style="color: var(--text-muted);">Sector Alpha-Centauri<br>Orbital Ring 4<br>Do not look directly at the engine.</p>
+            </div>
+            <div>
+                <h4>Resources</h4>
+                <a href="#">Quantum Library (Infinite Floors)</a>
+                <a href="#">Neutron Star Forge</a>
+                <a href="#">Carbon-Based Petting Zoo</a>
+            </div>
+            <div>
+                <h4>Legal & Policies</h4>
+                <a href="#">Interstellar Prime Directive</a>
+                <a href="#">Abduction Liability Waiver</a>
+                <a href="#">Report a Time Paradox</a>
+            </div>
+        </div>
+        <div style="margin-top:60px; border-top: 1px solid var(--border-color); padding-top:20px; text-align:center; display: flex; justify-content: space-between; font-size: 0.8rem;">
+            <span>&copy; Cycle 890 SEIDO. All planetary rights reserved.</span>
+            <span>We are not responsible for spontaneous molecular disassembly.</span>
+        </div>
+    </footer>
+
+    <script>
+        // Modal logic
+        function openModal(id) {
+            document.getElementById(id).style.display = 'flex';
+            
+            // Special logic for Telepathy scan animation
+            if(id === 'telepathyModal') {
+                document.getElementById('scanUI').style.display = 'block';
+                document.getElementById('scanResult').style.display = 'none';
+                setTimeout(() => {
+                    document.getElementById('scanUI').style.display = 'none';
+                    document.getElementById('scanResult').style.display = 'block';
+                }, 2000);
+            }
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+
+        // Form Submission Logic
+        function submitApplication() {
+            const btn = document.getElementById('submitBtn');
+            const name = document.getElementById('applicantName').value;
+            const dimension = document.getElementById('applicantDimension').value;
+            const field = document.getElementById('applicantField').value;
+            const agreed = document.getElementById('soulBinding').checked;
+
+            if(!name || !dimension || !field) {
+                alert("Administrative Error: Incomplete data. Please provide full taxonomic designation.");
+                return;
+            }
+
+            if(!agreed) {
+                alert("Administrative Error: You must agree to biological forfeiture to proceed.");
+                return;
+            }
+
+            btn.innerText = "Processing Transmission...";
+            btn.style.opacity = "0.7";
+            
+            setTimeout(() => {
+                document.getElementById('targetName').innerText = name;
+                document.getElementById('targetDim').innerText = dimension;
+                document.getElementById('targetField').innerText = field;
+
+                openModal('letterModal');
+                
+                // Reset button
+                btn.innerText = "Submit Application";
+                btn.style.opacity = "1";
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
